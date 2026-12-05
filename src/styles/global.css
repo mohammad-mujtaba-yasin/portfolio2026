@@ -1827,45 +1827,72 @@ button {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   overflow: hidden;
+  clip-path: inset(0);
+  -webkit-clip-path: inset(0);
   background: var(--bg-page);
   color: var(--text-white);
-  padding: 96px 24px 0;
+  padding: 0 24px;
 }
 
 @media (min-width: 768px) {
   .ref-contact {
-    padding: 120px 64px 0;
+    padding: 0 64px;
   }
 }
 
+.ref-contact-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
 .ref-contact-bg {
-  position: absolute;
-  inset: -12%;
-  background:
-    radial-gradient(ellipse at 22% 28%, rgba(255, 255, 255, 0.11) 0%, transparent 42%),
-    radial-gradient(ellipse at 72% 22%, rgba(232, 228, 220, 0.08) 0%, transparent 40%),
-    radial-gradient(ellipse at 42% 72%, rgba(255, 255, 255, 0.09) 0%, transparent 45%),
-    radial-gradient(circle at 80% 68%, rgba(232, 228, 220, 0.07) 0%, transparent 46%),
-    radial-gradient(circle at 50% 50%, #151518 0%, #050505 72%);
-  animation: smokeDrift 16s ease-in-out infinite;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(28, 28, 34, 0.25) 0%, rgba(5, 5, 5, 0.5) 75%);
   pointer-events: none;
 }
 
 .ref-contact-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.88));
+  z-index: 1;
+  background:
+    rgba(0, 0, 0, 0.42),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.85) 100%);
   pointer-events: none;
 }
 
-.ref-contact-grid {
+.ref-contact-main {
   position: relative;
   z-index: 10;
-  max-width: 1280px;
+  flex: 1;
+  display: flex;
+  align-items: center;
   width: 100%;
-  margin: auto;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 112px 0 64px;
+}
+
+@media (min-width: 768px) {
+  .ref-contact-main {
+    padding: 128px 0 64px;
+  }
+}
+
+.ref-contact-grid {
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 56px;
@@ -1881,6 +1908,42 @@ button {
 
 .ref-contact-left {
   flex: 1;
+}
+
+.ref-contact-panel-wrap {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Scroll-triggered entrance animations */
+.ref-reveal-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.85s var(--ease-expo) var(--d, 0ms),
+    transform 0.85s var(--ease-expo) var(--d, 0ms);
+}
+
+.ref-contact.is-revealed .ref-reveal-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ref-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.ref-line-inner {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 1.05s var(--ease-expo);
+}
+
+.ref-contact.is-revealed .ref-line-inner {
+  transform: translateY(0);
 }
 
 .ref-status-pill {
@@ -1901,16 +1964,16 @@ button {
 
 .ref-emerald-wrap {
   position: relative;
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
 .ref-emerald-dot {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--emerald-dot);
 }
@@ -1952,7 +2015,8 @@ button {
 }
 
 .ref-contact-card {
-  flex: 1;
+  width: 100%;
+  max-width: 540px;
   border-radius: 24px;
   border: 1px solid var(--border-subtle);
   background: var(--glass-bg);
@@ -1960,19 +2024,73 @@ button {
   -webkit-backdrop-filter: blur(24px);
   box-shadow: 0 24px 70px -20px rgba(0, 0, 0, 0.7);
   overflow: hidden;
+  opacity: 0;
+  transform: translateY(44px);
+  transition:
+    opacity 1s var(--ease-expo),
+    transform 1s var(--ease-expo);
+}
+
+.ref-contact.is-revealed .ref-contact-card {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .ref-contact-row {
-  padding: 20px 28px;
+  padding: 22px 28px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  overflow: hidden;
+  transition: background-color 0.35s var(--ease-expo);
+}
+
+@media (min-width: 768px) {
+  .ref-contact-row {
+    padding: 24px 32px;
+  }
 }
 
 .ref-contact-row:last-child {
   border-bottom: none;
+}
+
+.ref-contact-row--link:hover,
+.ref-contact-row--link:focus-visible {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.ref-row-inner {
+  opacity: 0;
+  transform: translateY(105%);
+  transition:
+    opacity 0.8s var(--ease-expo) var(--d, 0ms),
+    transform 0.8s var(--ease-expo) var(--d, 0ms);
+}
+
+.ref-contact.is-revealed .ref-row-inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ref-row-arrow {
+  color: var(--text-gray-400);
+  opacity: 0;
+  transform: translateX(-8px);
+  flex-shrink: 0;
+  transition:
+    opacity 0.45s var(--ease-expo),
+    transform 0.45s var(--ease-expo),
+    color 0.45s var(--ease-expo);
+}
+
+.ref-contact-row--link:hover .ref-row-arrow,
+.ref-contact-row--link:focus-visible .ref-row-arrow {
+  opacity: 1;
+  transform: translateX(0);
+  color: var(--accent);
 }
 
 .ref-contact-label {
@@ -1986,7 +2104,7 @@ button {
 }
 
 .ref-contact-value {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   color: var(--text-white);
   word-break: break-word;
@@ -2018,13 +2136,13 @@ button {
   border-color: var(--accent);
 }
 
-/* Footer inside #contact */
+/* Footer inside #contact (flush at bottom of #contact, matching reference) */
 .ref-footer {
   position: relative;
   z-index: 10;
   max-width: 1280px;
   width: 100%;
-  margin: 48px auto 0;
+  margin: 0 auto;
   padding: 24px 0 36px;
   border-top: 1px solid var(--border-subtle);
   display: flex;
