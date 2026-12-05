@@ -28,6 +28,9 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Netlify local state
+.netlify/
+
 # Private local exports, raw media & internal design notes (never commit to public repo)
 Complete_LinkedInDataExport_08-30-2026.zip/
 *.zip
