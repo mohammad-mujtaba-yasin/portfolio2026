@@ -201,7 +201,7 @@ button {
   display: none;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 960px) {
   .ref-brand-last {
     display: inline;
   }
@@ -213,16 +213,16 @@ button {
   margin: 0;
   padding: 0;
   align-items: center;
-  gap: 18px;
+  gap: 20px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 960px) {
   .ref-nav-links {
     display: flex;
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1120px) {
   .ref-nav-links {
     gap: 32px;
   }
@@ -282,7 +282,7 @@ button {
   padding: 4px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 960px) {
   .ref-hamburger {
     display: none;
   }
@@ -397,13 +397,13 @@ button {
   width: 100%;
   max-width: 1280px;
   margin-inline: auto;
-  padding: 0 24px 96px;
+  padding: 0 24px clamp(52px, 8vh, 84px);
   pointer-events: none;
 }
 
 @media (min-width: 768px) {
   .ref-hero-content {
-    padding: 0 48px 110px;
+    padding: 0 48px clamp(52px, 8vh, 88px);
   }
 }
 
@@ -422,13 +422,13 @@ button {
 
 @media (min-width: 768px) {
   .ref-hero-wordmark {
-    font-size: 9.5rem;
+    font-size: min(14.2vw, 9.5rem, 20vh);
   }
 }
 
 @media (min-width: 1024px) {
   .ref-hero-wordmark {
-    font-size: 14rem;
+    font-size: min(14.2vw, 14rem, 23vh);
   }
 }
 
